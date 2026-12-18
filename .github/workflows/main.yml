@@ -1,4 +1,5 @@
 
+
 name: M.A Film Fuse
 
 on:
@@ -9,6 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Start M.A Film Fuse
-        run: echo "M.A Film Fuse automation is ready!"
-        
+      - name: Download project files
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run M.A Film Fuse Agent
+        run: python agent.py
